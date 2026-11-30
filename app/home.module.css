@@ -650,7 +650,8 @@
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
       "name retail"
-      "use ws";
+      "use use"
+      "ws ws";
     gap: 10px 20px;
     padding: 18px 0;
   }
@@ -667,6 +668,19 @@
   .rowWholesale {
     grid-area: ws;
     align-self: end;
+  }
+  /* Table head is hidden on mobile, so label each price inline */
+  .rowRetail::before,
+  .rowWholesale::before {
+    font: 400 12px/1 var(--font-sans);
+    color: #6e665b;
+  }
+  .rowRetail::before {
+    content: "Retail";
+    margin-right: 8px;
+  }
+  .rowWholesale::before {
+    content: "Wholesale";
   }
 
   .footerCols {
